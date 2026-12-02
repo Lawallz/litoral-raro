@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { Search, SlidersHorizontal, ArrowUpDown, Filter, X } from 'lucide-react';
 import { Sneaker, Brand, FilterState } from '../types';
 import { sneakersData } from '../data';
+import { cardImage } from '../lib/images';
 
 interface CatalogProps {
   onAddProductToBag: (sneaker: Sneaker, size: number) => void;
@@ -397,7 +398,9 @@ export default function Catalog({ onAddProductToBag }: CatalogProps) {
                           </span>
                         )}
                         <img
-                          src={sneaker.image}
+                          src={cardImage(sneaker.image)}
+                          loading="lazy"
+                          decoding="async"
                           alt={sneaker.name}
                           className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-102"
                           referrerPolicy="no-referrer"

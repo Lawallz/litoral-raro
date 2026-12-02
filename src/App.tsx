@@ -1,28 +1,32 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import Header from './components/Header';
 import Home from './components/Home';
-import Catalog from './components/Catalog';
-import Process from './components/Process';
-import Contact from './components/Contact';
 import Footer from './components/Footer';
-import BagDrawer from './components/BagDrawer';
 import { Sneaker, BagItem } from './types';
+import { sneakersData } from './data';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, X, Phone } from 'lucide-react';
-const AdminPage = lazy(() => import('./pages/Admin').then(module => ({ default: module.AdminPage })));
+const Catalog = lazy(() => import('./components/Catalog'));
+const Process = lazy(() => import('./components/Process'));
+const Contact = lazy(() => import('./components/Contact'));
+const BagDrawer = lazy(() => import('./components/BagDrawer'));
 
 export default function App() {
   // Navigation active screen
-  const [activeTab, setActiveTab] = useState<string>(() => {
-    return window.location.pathname === '/admin' ? 'admin' : 'inicio';
-  });
+  const [activeTab, setActiveTab] = useState<string>('inicio');
   
   // Shopping bag quotes state (using localStorage for robust client persistence)
   const [bagItems, setBagItems] = useState<BagItem[]>(() => {
     const saved = localStorage.getItem('litoral_raro_bag');
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const items = JSON.parse(saved) as BagItem[];
+        if (!Array.isArray(items)) return [];
+        // Atualiza imagens e preços de itens salvos antes da migração para WebP.
+        return items.map((item) => ({
+          ...item,
+          sneaker: sneakersData.find((product) => product.id === item.sneaker?.id) ?? item.sneaker,
+        }));
       } catch (e) {
         return [];
       }
@@ -31,6 +35,7 @@ export default function App() {
   });
 
   const [isBagOpen, setIsBagOpen] = useState(false);
+  const [hasOpenedBag, setHasOpenedBag] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Success Notification Toast when added
@@ -40,6 +45,10 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('litoral_raro_bag', JSON.stringify(bagItems));
   }, [bagItems]);
+
+  useEffect(() => {
+    if (isBagOpen) setHasOpenedBag(true);
+  }, [isBagOpen]);
 
   // Smooth scroll to top on screen transitions
   useEffect(() => {
@@ -98,11 +107,6 @@ export default function App() {
 
   const totalCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
 
-  // Se estiver na rota admin, renderiza a página de administração diretamente
-  if (activeTab === 'admin' || window.location.pathname === '/admin') {
-    return <Suspense fallback={<div className="text-center py-20">Carregando painel...</div>}><AdminPage /></Suspense>;
-  }
-
   return (
     <div className="min-h-screen bg-brand-surface text-brand-ink flex flex-col justify-between selection:bg-brand-accent selection:text-black">
       
@@ -132,6 +136,7 @@ export default function App() {
                 onAddProductToBag={handleAddProductToBag}
               />
             )}
+            <Suspense fallback={<div className="min-h-[40vh]" />}>
             {activeTab === 'catalogo' && (
               <Catalog
                 onAddProductToBag={handleAddProductToBag}
@@ -147,6 +152,7 @@ export default function App() {
                 setActiveTab={setActiveTab}
               />
             )}
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </main>
@@ -155,14 +161,14 @@ export default function App() {
       <Footer setActiveTab={setActiveTab} />
 
       {/* 4. CART / BAG SLIDEOUT DRAWER */}
-      <BagDrawer
+      {hasOpenedBag && <Suspense fallback={null}><BagDrawer
         isOpen={isBagOpen}
         onClose={() => setIsBagOpen(false)}
         items={bagItems}
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
         onClearBag={handleClearBag}
-      />
+      /></Suspense>}
 
       {/* 5. FLOATING WHATSAPP CHAT QUICK ACCORD */}
       <div className="fixed bottom-6 right-6 z-30">

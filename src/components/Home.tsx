@@ -3,6 +3,7 @@ import { ArrowRight, HelpCircle, Star, Sparkles, Check } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Sneaker, Testimonial } from '../types';
 import { sneakersData, testimonialsData } from '../data';
+import { cardImage } from '../lib/images';
 
 interface HomeProps {
   setActiveTab: (tab: string) => void;
@@ -49,7 +50,8 @@ export default function Home({ setActiveTab, onAddProductToBag }: HomeProps) {
         
         {/* Imagem do Air Max ocupando a tela toda */}
         <img
-          src="../../assets/img/Air Max 95s.jpg" 
+          src="/assets/img/Air Max 95s.webp"
+          fetchPriority="high" 
           alt="Nike Air Max 95"
           className="absolute inset-0 h-full w-full object-cover object-center opacity-60"
         />
@@ -141,7 +143,9 @@ export default function Home({ setActiveTab, onAddProductToBag }: HomeProps) {
                           </span>
                     )}
                     <img
-                      src={sneaker.image}
+                      src={cardImage(sneaker.image)}
+                      loading="lazy"
+                      decoding="async"
                       alt={sneaker.name}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       referrerPolicy="no-referrer"
