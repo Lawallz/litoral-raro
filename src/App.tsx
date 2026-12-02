@@ -6,7 +6,6 @@ import { Sneaker, BagItem } from './types';
 import { sneakersData } from './data';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, X, Phone } from 'lucide-react';
-const AdminPage = lazy(() => import('./pages/Admin').then(module => ({ default: module.AdminPage })));
 const Catalog = lazy(() => import('./components/Catalog'));
 const Process = lazy(() => import('./components/Process'));
 const Contact = lazy(() => import('./components/Contact'));
@@ -14,9 +13,7 @@ const BagDrawer = lazy(() => import('./components/BagDrawer'));
 
 export default function App() {
   // Navigation active screen
-  const [activeTab, setActiveTab] = useState<string>(() => {
-    return window.location.pathname === '/admin' ? 'admin' : 'inicio';
-  });
+  const [activeTab, setActiveTab] = useState<string>('inicio');
   
   // Shopping bag quotes state (using localStorage for robust client persistence)
   const [bagItems, setBagItems] = useState<BagItem[]>(() => {
@@ -109,11 +106,6 @@ export default function App() {
   };
 
   const totalCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
-
-  // Se estiver na rota admin, renderiza a página de administração diretamente
-  if (activeTab === 'admin' || window.location.pathname === '/admin') {
-    return <Suspense fallback={<div className="text-center py-20">Carregando painel...</div>}><AdminPage /></Suspense>;
-  }
 
   return (
     <div className="min-h-screen bg-brand-surface text-brand-ink flex flex-col justify-between selection:bg-brand-accent selection:text-black">
