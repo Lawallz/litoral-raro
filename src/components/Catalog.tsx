@@ -398,6 +398,8 @@ export default function Catalog({ onAddProductToBag }: CatalogProps) {
                         )}
                         <img
                           src={sneaker.image}
+                          loading="lazy"
+                          decoding="async"
                           alt={sneaker.name}
                           className="h-full w-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-102"
                           referrerPolicy="no-referrer"

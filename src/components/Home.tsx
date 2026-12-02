@@ -49,7 +49,8 @@ export default function Home({ setActiveTab, onAddProductToBag }: HomeProps) {
         
         {/* Imagem do Air Max ocupando a tela toda */}
         <img
-          src="../../assets/img/Air Max 95s.jpg" 
+          src="/assets/img/Air Max 95s.webp"
+          fetchPriority="high" 
           alt="Nike Air Max 95"
           className="absolute inset-0 h-full w-full object-cover object-center opacity-60"
         />
@@ -142,6 +143,8 @@ export default function Home({ setActiveTab, onAddProductToBag }: HomeProps) {
                     )}
                     <img
                       src={sneaker.image}
+                      loading="lazy"
+                      decoding="async"
                       alt={sneaker.name}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       referrerPolicy="no-referrer"

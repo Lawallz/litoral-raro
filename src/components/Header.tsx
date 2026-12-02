@@ -36,7 +36,7 @@ export default function Header({
         >
           {/* Agora apontando para a raiz real do projeto */}
           <img 
-            src="/assets/img/logo-eraser.png" 
+            src="/assets/img/logo-eraser.webp" 
             alt="Litoral Raro Logo" 
             className="h-14 w-auto object-contain" 
           />
