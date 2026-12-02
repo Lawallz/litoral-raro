@@ -3,6 +3,7 @@ import Header from './components/Header';
 import Home from './components/Home';
 import Footer from './components/Footer';
 import { Sneaker, BagItem } from './types';
+import { sneakersData } from './data';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, X, Phone } from 'lucide-react';
 const AdminPage = lazy(() => import('./pages/Admin').then(module => ({ default: module.AdminPage })));
@@ -22,7 +23,13 @@ export default function App() {
     const saved = localStorage.getItem('litoral_raro_bag');
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const items = JSON.parse(saved) as BagItem[];
+        if (!Array.isArray(items)) return [];
+        // Atualiza imagens e preços de itens salvos antes da migração para WebP.
+        return items.map((item) => ({
+          ...item,
+          sneaker: sneakersData.find((product) => product.id === item.sneaker?.id) ?? item.sneaker,
+        }));
       } catch (e) {
         return [];
       }
