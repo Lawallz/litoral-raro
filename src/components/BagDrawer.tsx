@@ -1,6 +1,7 @@
 import { X, Trash2, Phone, Sparkles, ShoppingBag } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { BagItem } from '../types';
+import { cardImage } from '../lib/images';
 
 interface BagDrawerProps {
   isOpen: boolean;
@@ -120,7 +121,7 @@ export default function BagDrawer({
                       <div key={`${item.sneaker.id}-${item.selectedSize}`} className="flex py-4 first:pt-0 last:pb-0">
                         {/* Sneaker Image */}
                         <img
-                          src={item.sneaker.image}
+                          src={cardImage(item.sneaker.image)}
                           alt={item.sneaker.name}
                           className="h-20 w-20 rounded-xl object-cover bg-gray-50 shrink-0"
                           referrerPolicy="no-referrer"

@@ -3,6 +3,7 @@ import { ArrowRight, HelpCircle, Star, Sparkles, Check } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Sneaker, Testimonial } from '../types';
 import { sneakersData, testimonialsData } from '../data';
+import { cardImage } from '../lib/images';
 
 interface HomeProps {
   setActiveTab: (tab: string) => void;
@@ -142,7 +143,7 @@ export default function Home({ setActiveTab, onAddProductToBag }: HomeProps) {
                           </span>
                     )}
                     <img
-                      src={sneaker.image}
+                      src={cardImage(sneaker.image)}
                       loading="lazy"
                       decoding="async"
                       alt={sneaker.name}
